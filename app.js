@@ -32,6 +32,10 @@ router.get('/songs', function(req, res){
 
 //all requests that usually use an api start with /api... so the URL
 //be localhost:3000/api/songs
+app.get('/', (req, res) => {
+  res.redirect('/api/songs')
+})
+
 app.use('/api', router)
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
