@@ -1,13 +1,11 @@
 //setup.. this is similar to when we use default tags in html
 const express = require('express')
+//we have to use cors in order to host a front end and backend on the same device
+var cors = require('cors')
 //activate or tell app varible to be an express server
 const app = express()
+app.use(cors())
 const router = express.Router()
-
-//start the web server
-app.listen(3000, function(){
-    console.log('listening on port 3000')
-})
 
 //make an api using routes
 //routes are used to handle browser requests. They look like URLs.
@@ -15,17 +13,24 @@ app.listen(3000, function(){
 //handled by using a function.
 
 router.get('/songs', function(req, res){
-    const song = {
-        title: 'Uptown Funk',
-        artist: 'Mark Ronson ft. Bruno Mars',
-        popularity: 10,
-        genre: ['funk', 'boogie']
-    }
-
-    res.json(song)
+    const songs = [
+        {
+            title: 'We Found Love',
+            artist: 'Rihanna',
+            popularity: 10,
+            genre: ['electro house']
+        },
+        {
+            title: 'Happy',
+            artist: 'Pharrell Williams',
+            popularity: 10,
+            genre: ['soul', 'new soul']
+        }
+    ]
+    res.json(songs)
 })
 
 //all requests that usually use an api start with /api... so the URL
 //be localhost:3000/api/songs
 app.use('/api', router)
-app.listen(4000)
+app.listen(3000)
